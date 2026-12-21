@@ -22,9 +22,9 @@
 
 ## Current Progress
 
-Completed milestones: 2 of 46.
+Completed milestones: 3 of 46.
 
-Progress: 4.35%.
+Progress: 6.52%.
 
 ## Milestone Tracking
 
@@ -32,8 +32,8 @@ Progress: 4.35%.
 | --- | --- | --- |
 | 01 | Development environment preparation | COMPLETED |
 | 02 | Local Git repository initialization | COMPLETED |
-| 03 | Foundational documentation and license | ACTIVE |
-| 04 | Remote GitHub repository creation | PENDING |
+| 03 | Foundational documentation and license | COMPLETED |
+| 04 | Remote GitHub repository creation | ACTIVE |
 | 05 | Spring Boot initialization | PENDING |
 | 06 | Angular initialization | PENDING |
 | 07 | PostgreSQL, Docker, and Flyway | PENDING |
@@ -113,7 +113,7 @@ Validated:
 
 ## Step 03: Foundational Documentation
 
-Status: ACTIVE.
+Status: COMPLETED.
 
 | Activity | Description | Status |
 | --- | --- | --- |
@@ -123,7 +123,7 @@ Status: ACTIVE.
 | 03-C.2 | Documentation content | COMPLETED |
 | 03-D | Architecture and ADR | COMPLETED |
 | 03-E | Project license | COMPLETED |
-| 03-F | Initial signed commit | ACTIVE |
+| 03-F | Initial signed commit | COMPLETED |
 
 Validated:
 
@@ -139,8 +139,14 @@ Validated:
 - CAREERTRACK-QG-001 documented consistently.
 - Apache License 2.0 adopted.
 
-The initial CareerTrack commit signature
-has not yet been verified.
+The initial CareerTrack commit signature has been verified.
+
+- Initial commit: `6de7a612d1804f64d9afb462be6444dd021ff307`.
+- Signature format: SSH Ed25519.
+- Signature status: G (good signature).
+- Dedicated CareerTrack signing key verified.
+- Git object integrity validated.
+- Fourteen foundational files committed.
 
 ## Quality Policy
 
@@ -156,7 +162,6 @@ Implementation status: PENDING.
 
 ## Current Limitations
 
-- Initial commit not created.
 - Remote repository not published.
 - Backend not initialized.
 - Frontend not initialized.
@@ -168,4 +173,4 @@ Implementation status: PENDING.
 
 Step 04: Remote GitHub repository creation.
 
-The current milestone must be validated before proceeding.
+Step 03 has been validated. Step 04 is now active.
