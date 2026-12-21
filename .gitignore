@@ -1,0 +1,105 @@
+# ============================================================
+# CareerTrack - Git ignore rules
+# ============================================================
+
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDEs and editors
+.idea/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+.factorypath
+.vscode/
+.history/
+*.swp
+*.swo
+*~
+
+# Java and Maven
+target/
+*.class
+hs_err_pid*
+replay_pid*
+.mvn/wrapper/maven-wrapper.jar
+
+# Node.js and Angular
+node_modules/
+.angular/
+dist/
+out-tsc/
+.npm/
+.eslintcache
+*.tsbuildinfo
+
+# Test and coverage reports
+coverage/
+test-results/
+playwright-report/
+playwright/.cache/
+playwright/.auth/
+.nyc_output/
+jacoco.exec
+
+# Environment variables
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Secrets and private keys
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.kdbx
+*.tfstate
+*.tfstate.*
+credentials.json
+credentials.local.json
+
+# Local application configuration
+application-local.yml
+application-local.yaml
+application-local.properties
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local storage and database files
+data/
+uploads/
+*.db
+*.sqlite
+*.sqlite3
+
+# Local infrastructure overrides
+compose.override.yaml
+compose.override.yml
+docker-compose.override.yaml
+docker-compose.override.yml
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig
+*.rej
+
+# Local development tools
+.tools/

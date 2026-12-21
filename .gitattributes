@@ -1,0 +1,70 @@
+# ============================================================
+# CareerTrack - Git attributes
+# ============================================================
+
+# Default text normalization
+* text=auto eol=lf
+
+# Java
+*.java text eol=lf
+
+# Frontend
+*.ts text eol=lf
+*.tsx text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.scss text eol=lf
+
+# Configuration
+*.xml text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.properties text eol=lf
+*.sql text eol=lf
+
+# Documentation
+*.md text eol=lf
+*.txt text eol=lf
+*.adoc text eol=lf
+*.svg text eol=lf
+
+# Scripts
+*.sh text eol=lf
+*.ps1 text eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Build wrappers
+mvnw text eol=lf
+mvnw.cmd text eol=crlf
+
+# Infrastructure
+Dockerfile text eol=lf
+Dockerfile.* text eol=lf
+
+# Images
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+
+# Fonts
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+
+# Archives and binary documents
+*.zip binary
+*.gz binary
+*.tar binary
+*.jar binary
+*.war binary
+*.pdf binary
