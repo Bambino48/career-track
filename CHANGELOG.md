@@ -24,6 +24,23 @@ intends to adhere to Semantic Versioning.
 - Development progress tracking.
 - Backend coverage quality gate policy.
 - Apache License 2.0.
+- Public GitHub repository with verified signed commits.
+- Spring Boot 4.2.1 backend foundation using Java 25 LTS.
+- Maven Wrapper 3.3.4 with Maven 3.10.2.
+- Maven distribution checksum verification.
+- Maven Enforcer rules for Java and Maven versions.
+- Development, test, and production configuration profiles.
+- Versioned REST API status endpoint.
+- Minimal Spring Boot Actuator health endpoint.
+- Explicit Spring Security filter chain.
+- Automated application context tests.
+- Automated security configuration tests.
+- Automated error configuration tests.
+- REST controller and response contract tests.
+- Real HTTP integration tests using an embedded server.
+- Explicit Mockito instrumentation tests.
+- Executable Spring Boot JAR packaging.
+- Local backend acceptance with 59 successful tests.
 
 ### Security
 
@@ -33,3 +50,26 @@ intends to adhere to Semantic Versioning.
 - Repository-specific allowed signers configuration.
 - Security-by-design development requirements.
 - Fail-closed quality gate requirements.
+- Deny-by-default authorization policy.
+- Explicit public endpoint allowlist.
+- Disabled default generated security user.
+- Disabled HTTP Basic and form login mechanisms.
+- Enabled CSRF protection.
+- Restricted Actuator endpoint exposure.
+- Minimal public health information.
+- Suppressed sensitive error response attributes.
+- Security response headers.
+- Cookie-only session tracking.
+- HttpOnly and SameSite session cookie configuration.
+- Secure session cookies in the production profile.
+- Explicit production server address configuration.
+- Disabled dynamic Java agent loading during tests.
+- Explicit Mockito Java agent configuration.
+
+### Fixed
+
+- Replaced deprecated Spring Boot error configuration properties.
+- Preserved HTTP 406 responses during internal error dispatch.
+- Removed unnecessary public health group information.
+- Replaced deprecated Jackson JSON node access methods in tests.
+- Prevented implicit Mockito agent attachment during test execution.
