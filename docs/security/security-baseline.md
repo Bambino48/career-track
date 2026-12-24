@@ -2,10 +2,102 @@
 
 ## Status
 
-Initial security requirements.
+Initial security requirements established.
 
-Controls described in this document are planned requirements
-unless implementation and validation evidence exists.
+The initial backend HTTP security controls have been
+implemented and validated within the current technical scope.
+
+Controls without implementation and validation evidence
+remain planned requirements.
+
+The application is not yet approved for production deployment.
+
+## Implemented Backend Security Baseline
+
+Reference: CAREERTRACK-SEC-001.
+
+The initial backend uses an explicit Spring Security
+filter chain with deny-by-default authorization.
+
+### Public Endpoint Allowlist
+
+| Method | Endpoint         |
+| ------ | ---------------- |
+| GET    | /api/v1/status   |
+| HEAD   | /api/v1/status   |
+| GET    | /actuator/health |
+| HEAD   | /actuator/health |
+
+All other external requests are denied.
+
+Internal ERROR dispatches are permitted for correct
+HTTP error handling.
+
+Direct external access to the error endpoint remains denied.
+
+The internal error dispatch authorization must be reviewed
+when custom error handling is introduced.
+
+### Implemented Security Controls
+
+| Control                                  | Status                    |
+| ---------------------------------------- | ------------------------- |
+| Deny-by-default authorization            | VALIDATED                 |
+| Public endpoint allowlist                | VALIDATED                 |
+| Default generated security user disabled | VALIDATED                 |
+| HTTP Basic authentication disabled       | VALIDATED                 |
+| Default form login disabled              | VALIDATED                 |
+| CSRF protection enabled                  | IMPLEMENTED               |
+| Restricted Actuator exposure             | VALIDATED                 |
+| Minimal public health response           | VALIDATED                 |
+| Frame protection                         | VALIDATED                 |
+| Content type protection                  | VALIDATED                 |
+| Cache protection headers                 | VALIDATED                 |
+| HSTS for secure requests                 | VALIDATED IN MOCK TESTS   |
+| Sensitive error attributes suppressed    | VALIDATED IN TESTED SCOPE |
+| Cookie-only session tracking             | CONFIGURED                |
+| HttpOnly session cookies                 | CONFIGURED                |
+| SameSite=Lax session cookies             | CONFIGURED                |
+| Production Secure session cookies        | CONFIGURED                |
+| Session timeout of 30 minutes            | CONFIGURED                |
+| Explicit production server address       | CONFIGURED                |
+| Missing address binding rejection        | VALIDATED IN ISOLATION    |
+
+### Build and Test Security
+
+- The Maven distribution version is pinned.
+- The Maven distribution checksum is enforced.
+- Java and Maven versions are enforced during the build.
+- Mockito instrumentation is explicitly configured.
+- Dynamic Java agent loading is disabled during tests.
+- Test configuration is excluded from the application JAR.
+- Generated application artifacts are excluded from Git.
+
+### Known Limitations
+
+The initial backend does not implement user registration,
+authentication, account recovery, or resource ownership.
+
+CSRF rejection tests currently operate alongside the
+deny-by-default authorization policy. Dedicated CSRF
+behavioral tests will be introduced with authenticated
+state-changing operations.
+
+Session creation has been observed on some denied
+requests. Session lifecycle behavior will be reviewed
+during the authentication milestone.
+
+HTTPS infrastructure and real authenticated session
+security remain to be validated.
+
+Dependency vulnerability scanning and artifact provenance
+are scheduled for subsequent implementation milestones.
+
+The complete negative production startup test remains
+pending.
+
+No production readiness claim is made for the current
+backend foundation.
 
 ## Security Objectives
 
@@ -34,22 +126,22 @@ The main trust boundaries include:
 
 ## Initial Threat Model
 
-| Threat | Required Mitigation |
-| --- | --- |
-| Account compromise | Secure authentication and abuse protection |
-| Broken access control | Server-side authorization |
-| Unauthorized resource access | Resource ownership verification |
-| SQL injection | Parameterized queries and safe persistence |
-| Cross-site scripting | Output encoding and safe rendering |
-| Cross-site request forgery | Appropriate CSRF protection |
-| Credential exposure | Secure secret management |
-| Malicious file uploads | File validation and storage isolation |
-| Sensitive data leakage | Data minimization and safe logging |
-| Dependency compromise | Dependency and supply-chain checks |
-| Resource exhaustion | Request limits and abuse protection |
-| Data loss | Backup and recovery procedures |
-| CSV formula injection | Safe spreadsheet-compatible export |
-| Server-side request forgery | Restrict outbound requests where applicable |
+| Threat                       | Required Mitigation                         |
+| ---------------------------- | ------------------------------------------- |
+| Account compromise           | Secure authentication and abuse protection  |
+| Broken access control        | Server-side authorization                   |
+| Unauthorized resource access | Resource ownership verification             |
+| SQL injection                | Parameterized queries and safe persistence  |
+| Cross-site scripting         | Output encoding and safe rendering          |
+| Cross-site request forgery   | Appropriate CSRF protection                 |
+| Credential exposure          | Secure secret management                    |
+| Malicious file uploads       | File validation and storage isolation       |
+| Sensitive data leakage       | Data minimization and safe logging          |
+| Dependency compromise        | Dependency and supply-chain checks          |
+| Resource exhaustion          | Request limits and abuse protection         |
+| Data loss                    | Backup and recovery procedures              |
+| CSV formula injection        | Safe spreadsheet-compatible export          |
+| Server-side request forgery  | Restrict outbound requests where applicable |
 
 ## Authentication Requirements
 

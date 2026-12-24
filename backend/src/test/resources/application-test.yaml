@@ -1,0 +1,13 @@
+spring:
+  main:
+    banner-mode: "off"
+
+server:
+  address: 127.0.0.1
+  port: 0
+
+logging:
+  level:
+    root: WARN
+    com.careertrack: INFO
+    org.springframework.security: WARN

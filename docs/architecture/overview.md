@@ -2,11 +2,16 @@
 
 ## Status
 
-Proposed architecture.
+Architecture accepted for incremental implementation.
 
-This document describes the intended architecture.
-Application modules are not yet implemented.
+The initial backend foundation has been implemented
+and locally validated.
 
+The business modules, frontend, database integration,
+and deployment infrastructure remain planned.
+
+This document distinguishes implemented technical
+capabilities from the target product architecture.
 ## Architectural Goals
 
 CareerTrack is designed to provide:
@@ -70,6 +75,125 @@ career-track/
 ```
 
 Directories will be introduced when required.
+
+## Implemented Backend Foundation
+
+The backend currently consists of four application classes
+organized under the com.careertrack root package.
+
+```text
+backend/
+├── .mvn/
+│   └── wrapper/
+│       └── maven-wrapper.properties
+├── mvnw
+├── mvnw.cmd
+├── pom.xml
+└── src/
+    ├── main/
+    │   ├── java/com/careertrack/
+    │   │   ├── CareerTrackApiApplication.java
+    │   │   ├── configuration/
+    │   │   │   └── security/
+    │   │   │       └── SecurityConfiguration.java
+    │   │   └── shared/
+    │   │       └── status/
+    │   │           └── presentation/
+    │   │               ├── ApiStatusController.java
+    │   │               └── ApiStatusResponse.java
+    │   └── resources/
+    │       ├── application.yaml
+    │       ├── application-dev.yaml
+    │       └── application-prod.yaml
+    └── test/
+        ├── java/com/careertrack/
+        └── resources/
+            └── application-test.yaml
+```
+
+### Runtime Components
+
+| Component | Responsibility |
+| --- | --- |
+| CareerTrackApiApplication | Application bootstrap |
+| SecurityConfiguration | HTTP security policy |
+| ApiStatusController | Public API status contract |
+| ApiStatusResponse | Immutable status response representation |
+| Spring Boot Actuator | Minimal application health information |
+| Embedded Tomcat | Servlet-based HTTP runtime |
+
+### Implemented Request Flow
+
+```mermaid
+flowchart TD
+    Client[HTTP Client]
+    Security[Spring Security Filter Chain]
+    Dispatcher[Spring MVC Dispatcher]
+    Status[API Status Controller]
+    Health[Actuator Health]
+    Error[Internal Error Handling]
+    Denied[Access Denied]
+
+    Client --> Security
+    Security -->|Approved public request| Dispatcher
+    Security -->|Denied request| Denied
+    Dispatcher --> Status
+    Dispatcher --> Health
+    Dispatcher -->|Internal error| Error
+```
+
+The backend uses an explicit public endpoint allowlist.
+
+External requests outside the allowlist are denied.
+
+Internal ERROR dispatches are permitted to preserve
+appropriate HTTP error handling. Direct external access
+to the error endpoint remains denied.
+
+### Technical API Contract
+
+Reference: CAREERTRACK-API-001.
+
+| Property | Value |
+| --- | --- |
+| Endpoint | `/api/v1/status` |
+| Public methods | GET and HEAD |
+| Response media type | application/json |
+| API version | v1 |
+| Authentication | Not required |
+
+The endpoint exposes application identity and API availability.
+
+It does not establish database readiness, dependency
+availability, or production deployment readiness.
+
+### Configuration Architecture
+
+Configuration is organized into common and
+environment-specific profiles.
+
+| Configuration | Responsibility |
+| --- | --- |
+| application.yaml | Common application settings |
+| application-dev.yaml | Local development settings |
+| application-test.yaml | Automated test settings |
+| application-prod.yaml | Production-oriented settings |
+
+Production server address configuration is externalized.
+
+The test configuration is excluded from the executable
+application artifact.
+
+### Current Architectural Boundaries
+
+The initial backend does not require a persistence layer.
+
+No artificial domain, application, repository, or service
+abstraction is introduced for the technical status endpoint.
+
+Business modules will be introduced incrementally when
+their functional requirements justify the corresponding
+architectural components.
 
 ## Planned Business Modules
 
@@ -155,6 +279,18 @@ users with appropriate ownership or permissions.
 
 Frontend access controls are not a replacement
 for backend authorization.
+
+The initial HTTP security policy is implemented through
+a dedicated SecurityFilterChain.
+
+Reference: CAREERTRACK-SEC-001.
+
+Authentication mechanisms and resource ownership checks
+will be introduced during the identity and authorization
+milestones.
+
+The current public endpoint allowlist does not imply
+that business resources are publicly accessible.
 
 ## API Architecture
 

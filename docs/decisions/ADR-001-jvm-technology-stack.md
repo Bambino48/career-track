@@ -4,7 +4,11 @@
 
 Accepted.
 
-Technical compatibility validation remains pending.
+Initial backend technology compatibility validated
+on 2026-12-23.
+
+Full-stack compatibility, binary reproducibility,
+and continuous integration validation remain pending.
 
 ## Date
 
@@ -34,10 +38,14 @@ The initial backend technology baseline is:
 | Database            | PostgreSQL        |
 | Database migrations | Flyway            |
 
-The selected Spring Boot version is the initial target.
+Spring Boot 4.2.1 has been successfully resolved,
+compiled, tested, and executed with Java 25 LTS.
 
-Dependency availability, support status, and compatibility
-must be verified during backend initialization.
+The initial backend build uses Maven Wrapper 3.3.4
+and Apache Maven 3.10.2.
+
+PostgreSQL and Flyway compatibility will be validated
+during milestone 07.
 
 ## Alternatives Considered
 
@@ -101,15 +109,56 @@ The project follows a Modern Stable First policy.
 
 ## Validation Criteria
 
-The decision will be technically validated when:
+| Criterion | Status |
+| --- | --- |
+| Maven execution using Java 25 | VALIDATED |
+| Spring Boot dependency resolution | VALIDATED |
+| Backend compilation | VALIDATED |
+| Automated tests | VALIDATED |
+| Executable application packaging | VALIDATED |
+| Application startup | VALIDATED |
+| Real HTTP integration | VALIDATED |
+| Maven Wrapper execution | VALIDATED |
+| Maven distribution checksum enforcement | VALIDATED |
+| Unsupported Maven version rejection | VALIDATED |
+| Binary build reproducibility | PENDING |
+| Continuous integration Java baseline | PENDING |
+| Database integration compatibility | PENDING |
 
-- Maven runs using Java 25.
-- Spring Boot dependencies resolve successfully.
-- The backend compiles successfully.
-- Initial automated tests pass.
-- The application starts successfully.
-- The build is reproducible through Maven Wrapper.
-- Continuous integration uses the same Java baseline.
+## Validated Technology Versions
+
+| Component | Version |
+| --- | --- |
+| Eclipse Temurin | 25.0.5.1 |
+| Spring Boot | 4.2.1 |
+| Spring Framework | 7.1.1 |
+| Apache Tomcat | 11.0.30 |
+| Maven Wrapper | 3.3.4 |
+| Apache Maven | 3.10.2 |
+| Maven Enforcer Plugin | 3.6.3 |
+| Maven Compiler Plugin | 3.16.0 |
+| Maven Surefire Plugin | 3.6.1 |
+| Maven Dependency Plugin | 3.11.0 |
+| Mockito | 5.24.0 |
+
+## Validation Evidence
+
+Validation date: 2026-12-23.
+
+The initial backend completed a clean Maven verification
+with 59 successful automated tests.
+
+The build produced an executable Spring Boot JAR.
+
+The application was successfully executed using the
+development and production configuration profiles.
+
+The Maven distribution checksum and build environment
+constraints were validated.
+
+These results establish compatibility for the initial
+backend scope. They do not establish complete application
+or production readiness.
 
 ## Reassessment
 
